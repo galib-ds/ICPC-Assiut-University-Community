@@ -1,27 +1,26 @@
-#include<stdio.h>
+#include <stdio.h>
 
-int main()
-{
+int main(){
+
     int t;
-    scanf("%d",&t);
+    scanf("%d", &t);
 
-    for(int i=1; i<=t; i++){
+    int max_cnt = 0;
+    for (int i=1; i<=t ;i++){
         
         long long n;
-        scanf("%lld",&n);
+        scanf("%lld", &n);
 
-        long long cnt=0;
-        
-        while (n!=0)
-        {
-            long long rem = n%2;
-            if(rem==0){
-                cnt++;
-            }
-            n/=2;
+        int cnt = 0;
+        while(n%2==0){
+            cnt++;
+            n /= 2;
         }
-        printf("%lld ",cnt); 
+        if (cnt > max_cnt){
+            max_cnt = cnt;
+        }
     }
-    
+    printf("%d\n", max_cnt);
+
     return 0;
 }
