@@ -2,26 +2,22 @@
 using namespace std;
 
 int main(){
-
-    int n, q;
+    int n,q;
     cin >> n >> q;
 
-    long long a[n];
-    for(int i=0; i<n; i++){
-        cin >> a[i];
+    long long prefix[n+1]={0};
+
+    for(int i=1; i<=n; i++){
+        long long x;
+        cin >> x;
+        prefix[i] = prefix[i-1]+x;
     }
 
     while(q--){
         int l, r;
         cin >> l >> r;
-        l--;
-        r--;
-
-        long long sum = 0;
-        for(int i=l; i<=r; i++){
-            sum += a[i];
-        }
-        cout << sum << endl;
+        long long sum = prefix[r]-prefix[l-1];
+        cout << sum << '\n';
     }
 
     return 0;
