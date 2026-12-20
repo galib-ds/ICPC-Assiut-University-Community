@@ -11,12 +11,11 @@ int main(){
         string s;
         cin >> s;
 
-        for(int i=0; i<s.size(); i+=3){
-            for(int j=i; j<s.size(); j++){
-            
-            }
+        if(s.find("101")!=string::npos || s.find("010")!=string::npos){
+            cout << "Good\n";
+        }else{
+            cout << "Bad\n";
         }
-    }
-      
+    } 
     return 0;
 }
