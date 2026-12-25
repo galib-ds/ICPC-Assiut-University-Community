@@ -5,15 +5,13 @@ using namespace std;
 
 int main(){
     string s;
-    getline(cin,s);
-    istringstream ss(s);
-    int cnt=0;
-    string word;
-    while(ss >> word){
-        for(int i=0; i<word.size(); i++){
-            if((word[i]>='a' && word[i]<='z')||(word[i]>='A' && word[i]<='Z')){
+    getline(cin, s);
+
+    int cnt = 0;
+    for(int i = 0; i < s.size(); i++){
+        if(isalpha(s[i])){
+            if(i == 0 || !isalpha(s[i-1])){
                 cnt++;
-                break;
             }
         }
     }
